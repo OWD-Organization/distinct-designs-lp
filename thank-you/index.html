@@ -16,7 +16,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Google tag (gtag.js): GA4 and the Google tag, same IDs as the main site -->
@@ -252,21 +251,22 @@ img { max-width: 100%; display: block; }
 
     </div>
 
-    <!-- Served from Cloudinary with w_720,q_auto. The master file is 1080x1920
-         and 90 MB, which is about 21 Mbps and unusable on a phone; the same
-         film at 720 wide under q_auto is 5.2 MB and still oversamples a slot
-         this size. preload="metadata" keeps even that off the initial load. -->
+    <!-- Served from this repo (Vercel). The master file is 1080x1920 and
+         90 MB, which is about 21 Mbps and unusable on a phone; the copy here is
+         re-encoded to 720 wide (H.264 CRF 26, AAC 96k, faststart) at 5.6 MB
+         and still oversamples a slot this size. preload="metadata" keeps even
+         that off the initial load. -->
     <div class="thanks__video">
       <video
         controls
         playsinline
         preload="metadata"
-        poster="https://res.cloudinary.com/de0iy9a1o/video/upload/w_720,q_auto,so_1/v1792016318/Thank_you_video_2_qkepgt.jpg"
+        poster="video/poster.webp"
         width="720" height="1280"
         title="A message from Distinct Designs Construction">
-        <source src="https://res.cloudinary.com/de0iy9a1o/video/upload/w_720,q_auto/v1792016318/Thank_you_video_2_qkepgt.mp4" type="video/mp4">
+        <source src="video/thank-you.mp4" type="video/mp4">
         Your browser cannot play this video.
-        <a href="https://res.cloudinary.com/de0iy9a1o/video/upload/w_720,q_auto/v1792016318/Thank_you_video_2_qkepgt.mp4">Download it instead.</a>
+        <a href="video/thank-you.mp4">Download it instead.</a>
       </video>
     </div>
 
