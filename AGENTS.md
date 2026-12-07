@@ -95,8 +95,9 @@ the source-copy file exist only to disambiguate the three articles in one docume
   pages use relative asset paths that break on a slashless URL.
 - **Each landing page is self-canonical** on
   `https://distinct-designs-construction.vercel.app/<slug>-hero-form/`, and `sitemap.xml`
-  lists those three URLs. `go.distinctdesignsconstruction.com` is the intended future
-  host, but it has no DNS, so do not point canonicals at it until it resolves.
+  lists those three URLs. `go.distinctdesignsconstruction.com` is attached to the Vercel
+  project and its DNS resolves (CNAME, verified), but canonicals and the sitemap
+  stay on the `vercel.app` URLs until the client asks to move them.
   On that host only the bare root `/` redirects (307) to
   `https://distinctdesignsconstruction.com/` (host-scoped rule in `vercel.json`); every
   inner path keeps serving. The hub stays reachable on the `vercel.app` host.
