@@ -97,6 +97,9 @@ the source-copy file exist only to disambiguate the three articles in one docume
   `https://distinct-designs-construction.vercel.app/<slug>-hero-form/`, and `sitemap.xml`
   lists those three URLs. `go.distinctdesignsconstruction.com` is the intended future
   host, but it has no DNS, so do not point canonicals at it until it resolves.
+  On that host only the bare root `/` redirects (307) to
+  `https://distinctdesignsconstruction.com/` (host-scoped rule in `vercel.json`); every
+  inner path keeps serving. The hub stays reachable on the `vercel.app` host.
   Do not add or remove `noindex` on the three landing pages: the client still has to
   choose between leaving them indexable and `noindex` plus a canonical to the main
   site `/services/` pages. The hub and thank-you page stay `noindex` and must not be blocked in
