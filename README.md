@@ -13,16 +13,18 @@ Deployed as a static site on Vercel.
 | Page | Route | Status |
 |---|---|---|
 | Hub (index of landing pages) | `/` | Live |
-| Custom Home Build | `/custom-home-build-hero-form/` | Live |
-| Whole-Home Remodel | `/whole-home-remodel-hero-form/` | Live |
-| Custom ADU & Guest Suite | `/custom-adu-hero-form/` | Live |
+| Custom Home Build | `/custom-home-build-meta-form/` | Live |
+| Whole-Home Remodel | `/whole-home-remodel-meta-form/` | Live |
+| Custom ADU & Guest Suite | `/custom-adu-meta-form/` | Live |
 
 ### Lead form in the hero
 
 Every landing page carries its lead form in the hero, so it is visible without
 scrolling. The pages began as `-hero-form` twins of standard pages that had the
-form in the closing section. The standard pages were removed; the folders keep the
-`-hero-form` suffix because those URLs are already in use.
+form in the closing section. The standard pages were removed, and the folders were
+later renamed to the `-meta-form` suffix at the client's request. The old
+`-hero-form` URLs are still in use, so `vercel.json` redirects each old page URL to
+its `-meta-form` page and rewrites old asset paths (images, fonts) to the new folder.
 
 - There is **one** form per page. Two copies would mean duplicate `id`s, which
   breaks `<label for>` and `getElementById`.
@@ -32,7 +34,7 @@ form in the closing section. The standard pages were removed; the folders keep t
 - The hero CTA row has no "Schedule a Consultation" button, since it would scroll to
   a form already on screen. The call button stays.
 - Each page is self-canonical on the host that currently serves it:
-  `https://distinct-designs-construction.vercel.app/<slug>-hero-form/`. The same
+  `https://distinct-designs-construction.vercel.app/<slug>-meta-form/`. The same
   three URLs are the only ones in `sitemap.xml`. `go.distinctdesignsconstruction.com`
   is attached and resolves; its bare root redirects to the main site, and
   canonicals stay on the `vercel.app` URLs until the client asks to move them.
@@ -85,19 +87,19 @@ leaving two files with one name and two contents.
 .
 ├── index.html                          # Hub page (no footer, no JS)
 ├── styles.css                          # Hub styles (shares the design tokens)
-├── robots.txt, sitemap.xml             # Crawling: sitemap lists the hero-form pages
+├── robots.txt, sitemap.xml             # Crawling: sitemap lists the three landing pages
 ├── favicon.ico, favicon.png, apple-touch-icon.png
 ├── vercel.json                         # Trailing slashes, font headers
 ├── .vercelignore                       # Internal files kept off the public site
 ├── assets/                             # Hub card images
-├── custom-home-build-hero-form/        # Landing page 1 — self-contained
+├── custom-home-build-meta-form/        # Landing page 1 — self-contained
 │   ├── index.html
 │   ├── styles.css                      # The design system
 │   ├── script.js
 │   ├── images/
 │   └── README.md                       # Full page docs: tokens, classes, gotchas
-├── whole-home-remodel-hero-form/       # Landing page 2 — self-contained
-├── custom-adu-hero-form/               # Landing page 3 — self-contained
+├── whole-home-remodel-meta-form/       # Landing page 2 — self-contained
+├── custom-adu-meta-form/               # Landing page 3 — self-contained
 ├── thank-you/                          # Shared confirmation page after a lead
 ├── GHL-landings/                       # Single-file builds for GoHighLevel
 └── distinct-designs-landing-pages.html # Source copy for all three pages
@@ -125,10 +127,10 @@ to the page folders will not resolve. Use a server.
 ## Adding another page
 
 Full instructions are in
-[`custom-home-build-hero-form/README.md`](custom-home-build-hero-form/README.md).
+[`custom-home-build-meta-form/README.md`](custom-home-build-meta-form/README.md).
 Short version:
 
-1. `cp -r custom-home-build-hero-form <new-slug>`
+1. `cp -r custom-home-build-meta-form <new-slug>`
 2. Swap in the copy from the matching `<article>` in `distinct-designs-landing-pages.html`
 3. Update `<title>`, meta description, canonical URL, the Open Graph tags, and
    both JSON-LD blocks (FAQ and LocalBusiness)
@@ -184,17 +186,17 @@ behavior lives in `script.js`, loaded with `defer`.
 | File | Purpose |
 |---|---|
 | `robots.txt` | allows everything and points at the sitemap |
-| `sitemap.xml` | lists the three hero-form pages only |
+| `sitemap.xml` | lists the three landing pages only |
 | `favicon.ico`, `favicon.png`, `apple-touch-icon.png` | the monogram cropped from the logo |
-| `vercel.json` | trailing-slash URLs, `index.html` duplicate redirects, plus cache and CORS headers for fonts |
+| `vercel.json` | trailing-slash URLs, `index.html` duplicate redirects, `go.` root redirect, old `-hero-form` URL redirects and rewrites, plus cache and CORS headers for fonts |
 | `.vercelignore` | keeps internal files out of the deployment |
 
 - **URLs end in a slash.** `vercel.json` sets `trailingSlash: true`, so
-  `/custom-adu-hero-form` redirects to `/custom-adu-hero-form/`. It has to be this
+  `/custom-adu-meta-form` redirects to `/custom-adu-meta-form/`. It has to be this
   way round: the pages use relative paths (`styles.css`, `images/...`), which only
   resolve inside the folder when the URL ends in a slash.
-- **`index.html` copies redirect to the directory URL.** `/custom-home-build-hero-form/index.html`,
-  `/whole-home-remodel-hero-form/index.html`, `/custom-adu-hero-form/index.html`,
+- **`index.html` copies redirect to the directory URL.** `/custom-home-build-meta-form/index.html`,
+  `/whole-home-remodel-meta-form/index.html`, `/custom-adu-meta-form/index.html`,
   `/thank-you/index.html`, and `/index.html` are the same documents as the slash
   URLs, so `vercel.json` sends each one to its slash URL.
 - **The hub and the thank-you page stay `noindex, nofollow`.** Do not block them in

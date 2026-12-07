@@ -9,10 +9,21 @@
       "permanent": false
     },
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/custom-home-build-hero-form/index.html", "destination": "/custom-home-build-hero-form/", "permanent": true },
-    { "source": "/whole-home-remodel-hero-form/index.html", "destination": "/whole-home-remodel-hero-form/", "permanent": true },
-    { "source": "/custom-adu-hero-form/index.html", "destination": "/custom-adu-hero-form/", "permanent": true },
-    { "source": "/thank-you/index.html", "destination": "/thank-you/", "permanent": true }
+    { "source": "/custom-home-build-meta-form/index.html", "destination": "/custom-home-build-meta-form/", "permanent": true },
+    { "source": "/whole-home-remodel-meta-form/index.html", "destination": "/whole-home-remodel-meta-form/", "permanent": true },
+    { "source": "/custom-adu-meta-form/index.html", "destination": "/custom-adu-meta-form/", "permanent": true },
+    { "source": "/thank-you/index.html", "destination": "/thank-you/", "permanent": true },
+    { "source": "/custom-home-build-hero-form/", "destination": "/custom-home-build-meta-form/", "permanent": true },
+    { "source": "/custom-home-build-hero-form/index.html", "destination": "/custom-home-build-meta-form/", "permanent": true },
+    { "source": "/whole-home-remodel-hero-form/", "destination": "/whole-home-remodel-meta-form/", "permanent": true },
+    { "source": "/whole-home-remodel-hero-form/index.html", "destination": "/whole-home-remodel-meta-form/", "permanent": true },
+    { "source": "/custom-adu-hero-form/", "destination": "/custom-adu-meta-form/", "permanent": true },
+    { "source": "/custom-adu-hero-form/index.html", "destination": "/custom-adu-meta-form/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/custom-home-build-hero-form/:path+", "destination": "/custom-home-build-meta-form/:path+" },
+    { "source": "/whole-home-remodel-hero-form/:path+", "destination": "/whole-home-remodel-meta-form/:path+" },
+    { "source": "/custom-adu-hero-form/:path+", "destination": "/custom-adu-meta-form/:path+" }
   ],
   "headers": [
     {

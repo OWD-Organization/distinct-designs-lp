@@ -5,7 +5,7 @@ no frameworks, no build step, no dependencies.** Deployed as a static site on Ve
 (push to `main` → production, PRs → preview URLs).
 
 Read [`README.md`](README.md) for the project overview and
-[`custom-home-build-hero-form/README.md`](custom-home-build-hero-form/README.md) for the full design-system
+[`custom-home-build-meta-form/README.md`](custom-home-build-meta-form/README.md) for the full design-system
 docs (tokens, classes, image slots, gotchas). This file captures the durable rules an
 agent must not break.
 
@@ -24,22 +24,25 @@ accordion, mobile nav, sticky CTA bar, project lightbox, and form validation.
 
 ## Architecture
 
-- Each landing page folder (`custom-home-build-hero-form/`, etc.) is **self-contained**: its own
+- Each landing page folder (`custom-home-build-meta-form/`, etc.) is **self-contained**: its own
   `index.html`, `styles.css`, `script.js`, and `images/`. Keep pages independently
   deployable — never make one page depend on another's files.
 - `styles.css` inside a page folder is a **shared design system** driven by `:root`
   tokens. Rebrand/retune by editing tokens, not individual rules.
-- **Every landing page carries its lead form in the hero.** The folders keep their
-  `-hero-form` suffix because those URLs are in use (ads, and the image URLs in the
-  GHL single-file builds). The standard versions, with the form in the closing
-  section, were removed; do not rename the folders or re-add them without being asked.
+- **Every landing page carries its lead form in the hero.** The folders use the
+  `-meta-form` suffix (renamed from `-hero-form` at the client's request). The old
+  `-hero-form` URLs are still in use (ads, and image URLs in GHL pages pasted before
+  the rename), so `vercel.json` 308-redirects each old page URL to its `-meta-form`
+  page and rewrites old asset paths to the new folder. Keep those rules. The standard
+  versions, with the form in the closing section, were removed; do not rename the
+  folders again or re-add them without being asked.
 - `distinct-designs-landing-pages.html` holds the **source copy** for all three pages
   (custom home build, whole-home remodel, custom ADU) as semantic `<article>` blocks.
 
 ## Adding a landing page
 
-Follow the recipe in `custom-home-build-hero-form/README.md`. In short: copy
-`custom-home-build-hero-form/`,
+Follow the recipe in `custom-home-build-meta-form/README.md`. In short: copy
+`custom-home-build-meta-form/`,
 swap the copy from the matching `<article>` in `distinct-designs-landing-pages.html`,
 update `<title>`, `<meta name="description">`, `<link rel="canonical">`, the Open Graph
 tags, and both JSON-LD blocks (FAQ and LocalBusiness), then flip its hub card in the root `index.html` from a disabled
@@ -85,7 +88,9 @@ the source-copy file exist only to disambiguate the three articles in one docume
 - **Tracking mirrors the main site.** The three landing pages and `thank-you/` load the
   Google tag (GA4 `G-ZN3C7W7TY1` plus `GT-PLHFGS6K`) and the Meta pixel
   (`2036241113908440`), copied from distinctdesignsconstruction.com, alongside
-  WhatConverts on the landing pages. The hub is internal and carries no tags. If the
+  WhatConverts on the landing pages. A second Meta pixel (`1152869053765727`, the
+  client's ads pixel) is initialized on the same loader on all four pages, and
+  `thank-you/` fires `fbq("track","Lead")` after PageView, which reaches both pixels. The hub is internal and carries no tags. If the
   main site's IDs change, change them here too.
 - **The form has a honeypot** (`company_website`): off-screen, `tabindex="-1"`,
   inside an `aria-hidden` wrapper, and never `display: none`, which some bots detect.
@@ -94,7 +99,7 @@ the source-copy file exist only to disambiguate the three articles in one docume
 - **URLs end in a slash** (`trailingSlash: true` in `vercel.json`). Never flip it: the
   pages use relative asset paths that break on a slashless URL.
 - **Each landing page is self-canonical** on
-  `https://distinct-designs-construction.vercel.app/<slug>-hero-form/`, and `sitemap.xml`
+  `https://distinct-designs-construction.vercel.app/<slug>-meta-form/`, and `sitemap.xml`
   lists those three URLs. `go.distinctdesignsconstruction.com` is attached to the Vercel
   project and its DNS resolves (CNAME, verified), but canonicals and the sitemap
   stay on the `vercel.app` URLs until the client asks to move them.

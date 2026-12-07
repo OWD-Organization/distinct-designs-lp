@@ -8,11 +8,11 @@ one file is one complete page.
 ```
 GHL-landings/
 ├── custom-home-build/
-│   └── custom-home-build-hero-form.html         lead form in the hero
+│   └── custom-home-build-meta-form.html         lead form in the hero
 ├── whole-home-remodel/
-│   └── whole-home-remodel-hero-form.html        lead form in the hero
+│   └── whole-home-remodel-meta-form.html        lead form in the hero
 └── custom-adu/
-    └── custom-adu-hero-form.html                lead form in the hero
+    └── custom-adu-meta-form.html                lead form in the hero
 ```
 
 All three pages are built. Every landing page carries its lead form in the
