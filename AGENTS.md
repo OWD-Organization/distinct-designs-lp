@@ -88,7 +88,9 @@ the source-copy file exist only to disambiguate the three articles in one docume
 - **Tracking mirrors the main site.** The three landing pages and `thank-you/` load the
   Google tag (GA4 `G-ZN3C7W7TY1` plus `GT-PLHFGS6K`) and the Meta pixel
   (`2036241113908440`), copied from distinctdesignsconstruction.com, alongside
-  WhatConverts on the landing pages. The hub is internal and carries no tags. If the
+  WhatConverts on the landing pages. A second Meta pixel (`1152869053765727`, the
+  client's ads pixel) is initialized on the same loader on all four pages, and
+  `thank-you/` fires `fbq("track","Lead")` after PageView, which reaches both pixels. The hub is internal and carries no tags. If the
   main site's IDs change, change them here too.
 - **The form has a honeypot** (`company_website`): off-screen, `tabindex="-1"`,
   inside an `aria-hidden` wrapper, and never `display: none`, which some bots detect.
