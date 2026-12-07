@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "go.distinctdesignsconstruction.com" }],
+      "destination": "https://distinctdesignsconstruction.com/",
+      "permanent": false
+    },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/custom-home-build-hero-form/index.html", "destination": "/custom-home-build-hero-form/", "permanent": true },
     { "source": "/whole-home-remodel-hero-form/index.html", "destination": "/whole-home-remodel-hero-form/", "permanent": true },

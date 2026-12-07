@@ -34,7 +34,8 @@ form in the closing section. The standard pages were removed; the folders keep t
 - Each page is self-canonical on the host that currently serves it:
   `https://distinct-designs-construction.vercel.app/<slug>-hero-form/`. The same
   three URLs are the only ones in `sitemap.xml`. `go.distinctdesignsconstruction.com`
-  is the intended future host, but it has no DNS yet, so canonicals do not use it.
+  is attached and resolves; its bare root redirects to the main site, and
+  canonicals stay on the `vercel.app` URLs until the client asks to move them.
 - The hero-form CSS lives in section 9.b of the shared stylesheet. All three
   stylesheets are byte-identical.
 
