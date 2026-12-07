@@ -34,12 +34,12 @@ def image_base(src_dir):
 
 # (source page folder, output folder, output filename, label for the header)
 PAGES = [
-    ("custom-home-build-hero-form", "custom-home-build",
-     "custom-home-build-hero-form.html", ", hero-form variant"),
-    ("whole-home-remodel-hero-form", "whole-home-remodel",
-     "whole-home-remodel-hero-form.html", " remodel, hero-form variant"),
-    ("custom-adu-hero-form", "custom-adu",
-     "custom-adu-hero-form.html", " ADU, hero-form variant"),
+    ("custom-home-build-meta-form", "custom-home-build",
+     "custom-home-build-meta-form.html", ", hero-form variant"),
+    ("whole-home-remodel-meta-form", "whole-home-remodel",
+     "whole-home-remodel-meta-form.html", " remodel, hero-form variant"),
+    ("custom-adu-meta-form", "custom-adu",
+     "custom-adu-meta-form.html", " ADU, hero-form variant"),
 ]
 
 HEADER = """<!--
