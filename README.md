@@ -169,8 +169,9 @@ for exact slot dimensions.
 ## Third-party scripts
 
 WhatConverts lives in each landing page's `<head>`. The hub carries no tags.
-The Google tag and the Meta pixel are on the three landing pages and on
-`thank-you/`. There is no review widget.
+The Google tag and the sole active Meta Pixel (`1152869053765727`) are on the
+three landing pages and on `thank-you/`. The previous main-site Meta Pixel is
+retired. There is no review widget.
 
 | Script | Purpose | Notes |
 |---|---|---|
